@@ -1,7 +1,10 @@
 "":
   - ttl: 1
-    type: ALIAS
-    value: 1f69a9b19ca06fff.vercel-dns-016.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
   - octodns:
       cloudflare:
@@ -61,8 +64,11 @@ cf2024-1._domainkey:
 
 www:
   - ttl: 1
-    type: CNAME
-    value: cname.vercel-dns.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
 auth:
   - ttl: 1
