@@ -53,8 +53,11 @@ modus:
 
 ilovegrain:
   - ttl: 1
-    type: CNAME
-    value: af87c8888eea0089.vercel-dns-016.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
 # Google Workspace domain verification
 mz6hrtiyblo3:
