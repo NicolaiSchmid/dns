@@ -122,3 +122,9 @@ zones:
       - general
     targets:
       - cloudflare
+
+  attache.run.:
+    sources:
+      - general
+    targets:
+      - cloudflare

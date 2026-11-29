@@ -1,0 +1,38 @@
+# Attaché web app (Next.js) is served by a Cloudflare Worker; the Worker
+# route/custom domain binds attache.run and www.attache.run. The proxied
+# placeholder AAAA only exists so Cloudflare routes the hostname to the Worker.
+"":
+  - ttl: 1
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
+
+www:
+  - ttl: 1
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
+
+# Self-hosted Convex backend on one.nunc.immo. DNS-only so the host's reverse
+# proxy terminates TLS (HTTP-01 per hostname) and serves the websockets.
+# apis: Convex API/WebSocket (client SDK, CLI deploys).
+apis:
+  - ttl: 120
+    type: CNAME
+    value: one.nunc.immo.
+    octodns:
+      cloudflare:
+        proxied: false
+
+# apis-http: Convex HTTP actions (site origin), cf. june-http.convex.modusservice.com.
+apis-http:
+  - ttl: 120
+    type: CNAME
+    value: one.nunc.immo.
+    octodns:
+      cloudflare:
+        proxied: false
