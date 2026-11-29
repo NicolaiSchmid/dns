@@ -238,14 +238,14 @@ routes:
       cloudflare:
         proxied: false
 
-# Dashboard goes directly to the modus-gateway Vercel project.
+# Dashboard is served by the modus-gateway Cloudflare Worker (route gateway.modusservice.com/*).
 gateway:
-  - ttl: 120
-    type: CNAME
-    value: f183deb1d49f2639.vercel-dns-016.com.
+  - ttl: 1
+    type: AAAA
+    value: "100::"
     octodns:
       cloudflare:
-        proxied: false
+        proxied: true
 
 # Gateway API/WebSocket and HTTP action aliases; explicit HTTP-01 hosts.
 gateway.convex:
