@@ -48,8 +48,11 @@ steno:
 
 modus:
   - ttl: 1
-    type: CNAME
-    value: 5a586bcb3362fc49.vercel-dns-016.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
 ilovegrain:
   - ttl: 1

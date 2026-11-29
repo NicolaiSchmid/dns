@@ -1,7 +1,10 @@
 "":
   - ttl: 1
-    type: ALIAS
-    value: 5a586bcb3362fc49.vercel-dns-016.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
   - ttl: 1
     type: TXT
@@ -192,8 +195,11 @@ send:
 
 www:
   - ttl: 1
-    type: CNAME
-    value: 5a586bcb3362fc49.vercel-dns-016.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
 # Gateway inference and routing control plane go directly to black.
 inference:
