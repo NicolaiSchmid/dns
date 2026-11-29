@@ -69,7 +69,7 @@ mz6hrtiyblo3:
     value: gv-jmeejhuj4h26oo.dv.googlehosted.com.
 
 sign:
-  - ttl: 1
+  - ttl: 120
     type: A
     value: 95.217.195.71
     octodns:
@@ -83,7 +83,7 @@ sign:
       - v=spf1 ip4:95.217.195.71 -all
 
 photos:
-  - ttl: 1
+  - ttl: 120
     type: A
     value: 95.217.195.71
     octodns:
