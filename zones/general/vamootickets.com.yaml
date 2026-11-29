@@ -24,6 +24,14 @@
     type: TXT
     value: v=spf1 include:_spf.mx.cloudflare.net ~all
 
+# Target that customer domains CNAME to. We own this name, so moving hosting
+# later means changing this one record, not asking every customer to edit DNS.
+# DNS-only: the host behind it (Vercel today) terminates TLS.
+customers:
+  - ttl: 1
+    type: CNAME
+    value: 398810f91b3b40f1.vercel-dns-016.com.
+
 # Resend DMARC
 _dmarc:
   - ttl: 1
