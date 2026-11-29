@@ -40,8 +40,11 @@ test:
 
 steno:
   - ttl: 1
-    type: CNAME
-    value: d090583eb5e53d8a.vercel-dns-016.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
 modus:
   - ttl: 1
