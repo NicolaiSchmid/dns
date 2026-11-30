@@ -9,6 +9,19 @@
       cloudflare:
         proxied: true
 
+  # Sign-in mail (OTP codes) from no-reply@attache.run, sent by the
+  # docker-mailserver on one.nunc.immo (mail.wasc.io); see attache
+  # docs/deployment.md, "Sign-in mail". wasc.io's SPF covers its sending IP.
+  - ttl: 300
+    type: MX
+    value:
+      exchange: mail.wasc.io.
+      preference: 10
+
+  - ttl: 300
+    type: TXT
+    value: v=spf1 include:wasc.io -all
+
 www:
   - ttl: 1
     type: AAAA
@@ -36,3 +49,15 @@ apis-http:
     octodns:
       cloudflare:
         proxied: false
+
+# DKIM key of the mailserver on one (selector "mail", 2048-bit, generated
+# with `setup config dkim domain attache.run`).
+mail._domainkey:
+  ttl: 300
+  type: TXT
+  value: v=DKIM1\;h=sha256\;k=rsa\;p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA2ikvYDnal8Rz8dmoSVUBIA5xENxLNEQMfLUI86mYFVS1NJgB+6P8yz9o4fRGIdA72FZnY48s9m+ybfyiUq8ZZph99eWaPHmD4b8t+vVkdobFcIKR9BLnFwPEec/SRXQCvDRxAhUG0YxYyVv/gtUAQ85hmeKhC+SG0wKwqLy3aDmX1CUY4f88w+JYvIrKSYW14/2vxCs+wXTxQjsZSdMJPftL9TYgkJ4EV+vUnUKjtBWFSGLnGsHU9ce+n3iBpRTh8FPn7g63JCYbezmfLJFzp8JiBMZKOe/8h6BcjgQTyN/SorXY2HO9FpXTiSqBBDdByH9kVIH9z8KCLkK40FNAEwIDAQAB
+
+_dmarc:
+  ttl: 300
+  type: TXT
+  value: v=DMARC1\; p=quarantine\; adkim=s\; aspf=s
