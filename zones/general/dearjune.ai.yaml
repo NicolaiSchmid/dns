@@ -1,7 +1,11 @@
+# dearjune.ai and www 308 to https://www.junepartner.com via a zone Redirect Rule.
 "":
   - ttl: 1
-    type: A
-    value: 216.150.1.1
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
   - ttl: 1
     type: TXT
@@ -11,8 +15,11 @@
 
 www:
   - ttl: 1
-    type: CNAME
-    value: f7742e391ac50f0a.vercel-dns-016.com.
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
 
 auth:
   - ttl: 1
