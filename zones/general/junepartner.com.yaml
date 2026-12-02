@@ -32,6 +32,22 @@ apis:
       cloudflare:
         proxied: false
 
+# June's private messages homeserver and Signal/WhatsApp bridges on black,
+# behind the same Traefik as apis (agent-infra runbooks/black-messages.md).
+messages:
+  - ttl: 120
+    type: A
+    value: 65.109.71.108
+    octodns:
+      cloudflare:
+        proxied: false
+  - ttl: 120
+    type: AAAA
+    value: 2a01:4f9:3051:4d41::2
+    octodns:
+      cloudflare:
+        proxied: false
+
 # Resend DMARC (junepartner.com)
 _dmarc:
   - ttl: 1
