@@ -50,6 +50,16 @@ apis-http:
       cloudflare:
         proxied: false
 
+# mcp: the MCP server's own host (attache decisions M31), a Traefik route on
+# one to the Convex site's /mcp. DNS-only like apis-http (HTTP-01 on one).
+mcp:
+  - ttl: 120
+    type: CNAME
+    value: one.nunc.immo.
+    octodns:
+      cloudflare:
+        proxied: false
+
 # DKIM key of the mailserver on one (selector "mail", 2048-bit, generated
 # with `setup config dkim domain attache.run`).
 mail._domainkey:
