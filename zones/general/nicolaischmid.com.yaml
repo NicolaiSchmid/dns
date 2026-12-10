@@ -62,6 +62,15 @@ ilovegrain:
       cloudflare:
         proxied: true
 
+# lawn on Tower, through the Cloudflare Tunnel lawn-propaganda
+propaganda:
+  - ttl: 1
+    type: CNAME
+    value: 126a7e6f-17d3-416f-b4b0-d966390a348f.cfargotunnel.com.
+    octodns:
+      cloudflare:
+        proxied: true
+
 # Google Workspace domain verification
 mz6hrtiyblo3:
   - ttl: 1
