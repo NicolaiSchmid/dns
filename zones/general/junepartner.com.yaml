@@ -80,3 +80,10 @@ sandbox-toolkits:
     octodns:
       cloudflare:
         proxied: true
+
+# WorkOS OAuth redirect custom domain (production environment, team MODUS/June).
+# Replaces auth.dearjune.ai; Google sign-in callbacks land here.
+auth:
+  - ttl: 1
+    type: CNAME
+    value: cname.workos-dns.com.
