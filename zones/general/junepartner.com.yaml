@@ -7,6 +7,10 @@
     octodns:
       cloudflare:
         proxied: true
+  # Google Search Console domain verification (MODUS Google OAuth consent screen, authorized domains)
+  - ttl: 300
+    type: TXT
+    value: google-site-verification=W0qXH_jBpy7DLtYqUofXJOV1oyBXrUduiK9ULes9TbQ
 
 www:
   - ttl: 1
