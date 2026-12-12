@@ -54,3 +54,25 @@ send:
   - ttl: 1
     type: CNAME
     value: send.forge.rmta.net.
+
+# Status page: Cloudflare Worker `modus-status` custom domain (June repo,
+# apps/status). Cloudflare owns the record (read-only); listed so octoDNS
+# keeps it.
+status:
+  - ttl: 1
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
+
+# Sandbox toolkits: R2 bucket june-sandbox-toolkits custom domain, managed by
+# OpenTofu in the June repo (infra/cloud/sandbox/cloudflare). Cloudflare owns
+# the record (read-only); listed so octoDNS keeps it.
+sandbox-toolkits:
+  - ttl: 1
+    type: CNAME
+    value: public.r2.dev.
+    octodns:
+      cloudflare:
+        proxied: true
