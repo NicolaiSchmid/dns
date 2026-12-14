@@ -87,3 +87,9 @@ auth:
   - ttl: 1
     type: CNAME
     value: cname.workos-dns.com.
+
+# WorkOS domain ownership challenge for the auth.junepartner.com custom domain.
+_workos-challenge.auth:
+  - ttl: 300
+    type: TXT
+    value: workos-verification=qNQQQjwGFbE0b1GSD4En01PZ5
