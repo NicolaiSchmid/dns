@@ -21,7 +21,3 @@ www:
       cloudflare:
         proxied: true
 
-auth:
-  - ttl: 1
-    type: CNAME
-    value: cname.workos-dns.com.
