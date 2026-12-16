@@ -159,6 +159,23 @@ modus-gateway-prod.convex:
       cloudflare:
         proxied: false
 
+# black's Convex metrics endpoint, behind a key, read by the status pager
+# (agent-infra runbooks/black-metrics.md). DNS-only, Traefik on black
+# terminates TLS through Let's Encrypt HTTP-01.
+metrics:
+  - ttl: 120
+    type: A
+    value: 65.109.71.108
+    octodns:
+      cloudflare:
+        proxied: false
+  - ttl: 120
+    type: AAAA
+    value: 2a01:4f9:3051:4d41::2
+    octodns:
+      cloudflare:
+        proxied: false
+
 # Resend DKIM (agents.modusservice.com)
 resend._domainkey.agents:
   - ttl: 1
