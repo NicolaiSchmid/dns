@@ -7,10 +7,15 @@
     octodns:
       cloudflare:
         proxied: true
-  # Google Search Console domain verification (MODUS Google OAuth consent screen, authorized domains)
   - ttl: 300
     type: TXT
-    value: google-site-verification=W0qXH_jBpy7DLtYqUofXJOV1oyBXrUduiK9ULes9TbQ
+    values:
+      # Google Search Console domain verification (MODUS Google OAuth consent screen, authorized domains)
+      - google-site-verification=W0qXH_jBpy7DLtYqUofXJOV1oyBXrUduiK9ULes9TbQ
+      # SPF for mail with a junepartner.com sender: Resend (send./rsend. below).
+      # Apple's private relay checks it for Sign in with Apple users who hide
+      # their address (registered email sources, 2026-12-16).
+      - v=spf1 include:_spf.forge.rmta.net ~all
 
 www:
   - ttl: 1
