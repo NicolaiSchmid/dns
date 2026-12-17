@@ -159,6 +159,25 @@ modus-gateway-prod.convex:
       cloudflare:
         proxied: false
 
+# Status pages: Cloudflare Worker `modus-status` (status) and the pager
+# `modus-status-pager` (status-alerts) custom domains (June repo,
+# apps/status). Cloudflare owns the records (read-only); listed so octoDNS
+# keeps them.
+status:
+  - ttl: 1
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
+status-alerts:
+  - ttl: 1
+    type: AAAA
+    value: "100::"
+    octodns:
+      cloudflare:
+        proxied: true
+
 # black's Convex metrics endpoint, behind a key, read by the status pager
 # (agent-infra runbooks/black-metrics.md). DNS-only, Traefik on black
 # terminates TLS through Let's Encrypt HTTP-01.
