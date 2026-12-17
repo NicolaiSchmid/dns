@@ -71,3 +71,20 @@ _dmarc:
   ttl: 300
   type: TXT
   value: v=DMARC1\; p=quarantine\; adkim=s\; aspf=s
+
+# Resend DKIM (attache.run)
+resend._domainkey:
+  - ttl: 1
+    type: TXT
+    value: p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDAJ3Ius2wElFHvCObBpI30/d62V3egLS78r43S74EQZu+l6qo09cIHMCLl39Do9eFzbbGRXIcI3hE5GqwMsl3I2kTK6cAnlW1JCsvP9Qm6yfSl3B52DSXK+A1rc3e9HSUzKxxO0n1Z47l4Nc4IpI/+B8BybwYEB0igYlrmNLTWtQIDAQAB
+
+# Resend SPF (attache.run): bounce/return-path subdomains
+rsend:
+  - ttl: 1
+    type: CNAME
+    value: rsend-euw1.forge.rmta.net.
+
+send:
+  - ttl: 1
+    type: CNAME
+    value: send.forge.rmta.net.
