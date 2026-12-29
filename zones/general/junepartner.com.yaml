@@ -41,6 +41,24 @@ apis:
       cloudflare:
         proxied: false
 
+# June's MCP server on black (june-prod, origin site, paths under /mcp only;
+# June's routes.json). Its discovery requests are answered by nginx in front of
+# Convex (agent-infra hosts/black/mcp-discovery.nix). DNS-only like apis: MCP
+# requests carry client content, which stays off Cloudflare's proxy.
+mcp:
+  - ttl: 120
+    type: A
+    value: 65.109.71.108
+    octodns:
+      cloudflare:
+        proxied: false
+  - ttl: 120
+    type: AAAA
+    value: 2a01:4f9:3051:4d41::2
+    octodns:
+      cloudflare:
+        proxied: false
+
 # Resend DMARC (junepartner.com)
 _dmarc:
   - ttl: 1
